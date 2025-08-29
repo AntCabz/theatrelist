@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Theatre List 2025</title>
+<style>
+  :root {
+    --bg:#0b2a6f;           /* deep blue background */
+    --table-bg:#ffffff;     /* white table */
+    --text:#103d8a;         /* rich blue text */
+    --muted:#6b85c7;        /* softer blue for secondary */
+    --line:#dfe8ff;
+    --link:#1e5bd6;
+    --syn:#f6faff;          /* pale blue for synopsis row */
+  }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; background:linear-gradient(180deg,var(--bg),#123a8f 100%);
+    color:var(--text);
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+  }
+  header {
+    position:sticky; top:0; z-index:10;
+    background:rgba(255,255,255,0.9);
+    border-bottom:1px solid var(--line);
+    backdrop-filter:saturate(120%) blur(6px);
+  }
+  .wrap { max-width:1200px; margin:0 auto; padding:20px; }
+  h1 { margin:0 0 4px; font-size:clamp(22px,3vw,36px); color:#1e5bd6; }
+  .sub { margin:0; color:var(--muted); }
+  .controls { display:grid; grid-template-columns:1fr 200px 200px; gap:12px; margin-top:14px; }
+  input[type="search"], select {
+    padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:#fff; color:var(--text);
+  }
+  input[type="search"]:focus, select:focus { outline:3px solid #e8f1ff; border-color:#1e5bd6; }
+  table { width:100%; border-collapse:collapse; background:var(--table-bg); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:0 10px 30px rgba(0,0,0,0.15); }
+  thead th { text-align:left; padding:12px; background:#f3f7ff; color:var(--text); font-weight:700; font-size:14px; cursor:pointer; position:sticky; top:0; }
+  tbody td { padding:12px; border-top:1px solid var(--line); vertical-align:top; font-size:14px; }
+  a { color:var(--link); text-decoration:none; }
+  a:hover { text-decoration:underline; }
+  .pill { display:inline-block; padding:2px 8px; border:1px solid var(--line); border-radius:999px; background:#e8f0ff; color:#1e5bd6; font-size:12px; }
+  .count { color:#eaf0ff; font-size:13px; margin:10px 0 0; }
+  .exp { border:0; background:transparent; font-size:16px; line-height:1; cursor:pointer; color:var(--link); margin-right:6px; }
+  .syn td { background:var(--syn); }
+  .syn .syn-head { font-weight:700; color:var(--text); margin-bottom:6px; }
+  .syn .syn-body { color:#1b377a; white-space:pre-wrap; }
+  .collapsed { display:none; }
+
+  /* Eye-catching zebra rows and hover */
+  tbody tr.row:hover td { background:#f9fbff; }
+
+  @media (max-width: 800px) {
+    .controls { grid-template-columns: 1fr; }
+    table, thead, tbody, th, td, tr { display: block; }
+    thead { display: none; }
+    tbody tr.row { border-bottom: 1px solid var(--line); }
+    tbody td { border: none; padding: 10px 12px; }
+    tbody td::before { content: attr(data-label); display:block; color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+    .syn td { padding: 12px; }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Theatre List 2025</h1>
+      <p class="sub">Blue background • White table • Blue text. Click ▸ to expand a synopsis. Titles link directly to the official play page.</p>
+      <div class="controls">
+        <input id="q" type="search" placeholder="Search title, person, theatre, notes…" aria-label="Search" />
+        <select id="genre"><option value="">All genres</option></select>
+        <select id="note"><option value="">All tags</option></select>
+      </div>
+      <div id="count" class="count"></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <table id="tbl">
+      <thead>
+        <tr>
+          <th data-col="0">Title</th>
+          <th data-col="1">Genre</th>
+          <th data-col="2">Theatre</th>
+          <th data-col="3">Writer(s)</th>
+          <th data-col="4">Director(s)</th>
+          <th data-col="5">Starts</th>
+          <th data-col="6">Ends</th>
+          <th data-col="7">Tag</th>
+        </tr>
+      </thead>
+      <tbody>
+        
+    <tr class="row" data-idx="0">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_0" title="Toggle synopsis">▸</button> <a href="https://www.nationaltheatre.org.uk/productions/inter-alia/" target="_blank" rel="noopener">INTER ALIA</a></td>
+      <td data-label="Genre">LEGAL DRAMA</td>
+      <td data-label="Theatre">NATIONAL THEATRE</td>
+      <td data-label="Writer(s)">SUZIE MILLER</td>
+      <td data-label="Director(s)">JUSTIN MARTIN</td>
+      <td data-label="Starts">2025-07-10</td>
+      <td data-label="Ends">2025-09-13</td>
+      <td data-label="Tag"><span class="pill">NEW ADAPTATION</span></td>
+    </tr>
+    <tr id="syn_0" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">A celebrated Crown Court judge’s carefully balanced life is jolted off course, forcing her to confront justice, power and motherhood behind the bench.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="1">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_1" title="Toggle synopsis">▸</button> <a href="https://royalcourttheatre.com/whats-on/deaf-republic/?gad_source=1&amp;gad_campaignid=16971972933&amp;gclid=Cj0KCQjwn8XFBhCxARIsAMyH8BuVhfZx8o4__VcwbbCaebXmBTsb8GIUL9R7fFLZ0oBjbYqwGCdJEk8aApPdEALw_wcB" target="_blank" rel="noopener">DEAF REPUBLIC</a></td>
+      <td data-label="Genre">POLITICAL DRAMA</td>
+      <td data-label="Theatre">ROYAL COURT THEATRE</td>
+      <td data-label="Writer(s)">ZOE MCWHINNEY (ADAPTED BY)</td>
+      <td data-label="Director(s)">BUSH MOUKARZEL &amp; BEN KIDD</td>
+      <td data-label="Starts">2025-08-29</td>
+      <td data-label="Ends">2025-09-13</td>
+      <td data-label="Tag"><span class="pill">NEW ADAPTATION</span></td>
+    </tr>
+    <tr id="syn_1" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">After a deaf boy is killed for disobeying orders he couldn’t hear, an occupied town wakes up deaf and forges a new language of resistance.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="2">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_2" title="Toggle synopsis">▸</button> <a href="https://www.nationaltheatre.org.uk/productions/the-land-of-the-living/" target="_blank" rel="noopener">THE LAND OF THE LIVING</a></td>
+      <td data-label="Genre">HISTORICAL DRAMA</td>
+      <td data-label="Theatre">NATIONAL THEATRE</td>
+      <td data-label="Writer(s)">DAVID LAN</td>
+      <td data-label="Director(s)">STEPHEN DALDRY</td>
+      <td data-label="Starts">2025-09-09</td>
+      <td data-label="Ends">2025-11-01</td>
+      <td data-label="Tag"><span class="pill">NEW PLAY</span></td>
+    </tr>
+    <tr id="syn_2" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">Germany, 1945: a UN relief worker must decide the fate of a child stolen by the Nazis; decades later in London, the past returns and her choices are tested.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="3">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_3" title="Toggle synopsis">▸</button> <a href="https://kilntheatre.com/whats-on/reunion/" target="_blank" rel="noopener">REUNION</a></td>
+      <td data-label="Genre">FAMILY DRAMA</td>
+      <td data-label="Theatre">KILN THEATRE</td>
+      <td data-label="Writer(s)">MARK O&#x27;ROWE</td>
+      <td data-label="Director(s)">MARK O&#x27;ROWE</td>
+      <td data-label="Starts">2025-09-11</td>
+      <td data-label="Ends">2025-10-11</td>
+      <td data-label="Tag"><span class="pill">NEW PLAY</span></td>
+    </tr>
+    <tr id="syn_3" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">A family gathers on a windswept Irish island; the arrival of an unexpected guest ignites 24 hours of settling scores and long‑buried truths.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="4">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_4" title="Toggle synopsis">▸</button> <a href="https://www.bushtheatre.co.uk/event/not-your-superwoman/?gad_source=1&amp;gad_campaignid=22900892787&amp;gclid=Cj0KCQjwn8XFBhCxARIsAMyH8BskHAAbDSdX8G4T_iYy3sW8LZv2yr8cE1MeIAzswMZz7_X6f3buv6EaAulxEALw_wcB" target="_blank" rel="noopener">NOT YOUR SUPERWOMAN</a></td>
+      <td data-label="Genre">EMMA DENNIS-EDWARDS</td>
+      <td data-label="Theatre">BUSH THEATRE</td>
+      <td data-label="Writer(s)">EMMA DENNIS-EDWARDS</td>
+      <td data-label="Director(s)">LYNETTE LINTON</td>
+      <td data-label="Starts">2025-09-06</td>
+      <td data-label="Ends">2025-11-01</td>
+      <td data-label="Tag"><span class="pill">NEW PLAY</span></td>
+    </tr>
+    <tr id="syn_4" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">After their matriarch’s death, Joyce and her daughter Erica wrestle with grief, inheritance and the patterns they can’t quite escape.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="5">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_5" title="Toggle synopsis">▸</button> <a href="https://www.nationaltheatre.org.uk/productions/bacchae/?gad_source=1&amp;gad_campaignid=22535253526&amp;gclid=Cj0KCQjwn8XFBhCxARIsAMyH8BuXzxTrYNjfOkIOc2DZe2XGBZNC6JOkmNBrghXrjiYxEpfnVW5EsJwaApIrEALw_wcB" target="_blank" rel="noopener">BACCHAE</a></td>
+      <td data-label="Genre">TRAGEDY/SPOKEN WORD</td>
+      <td data-label="Theatre">NATIONAL THEATRE</td>
+      <td data-label="Writer(s)">NINA TALEGHANI (ADAPTED BY)</td>
+      <td data-label="Director(s)">INDHU RUBASINGHAM</td>
+      <td data-label="Starts">2025-09-13</td>
+      <td data-label="Ends">2025-11-01</td>
+      <td data-label="Tag"><span class="pill">NEW ADAPTATION</span></td>
+    </tr>
+    <tr id="syn_5" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">Dionysos returns to Thebes to bring down his cousin Pentheus as a chorus of women unleash ecstatic, dangerous power in a high‑octane reimagining of Euripides.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="6">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_6" title="Toggle synopsis">▸</button> <a href="https://bridgetheatre.co.uk/whats-on/the-lady-from-the-sea/" target="_blank" rel="noopener">THE LADY FROM THE SEA</a></td>
+      <td data-label="Genre">DRAMA / PSYCHOLOGICAL</td>
+      <td data-label="Theatre">BRIDGE THEATRE</td>
+      <td data-label="Writer(s)">SIMON STONE (ADAPTED BY)</td>
+      <td data-label="Director(s)">SIMON STONE</td>
+      <td data-label="Starts">2025-09-10</td>
+      <td data-label="Ends">2025-11-08</td>
+      <td data-label="Tag"><span class="pill">NEW ADAPTATION</span></td>
+    </tr>
+    <tr id="syn_6" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">Ellida, haunted by a promise and the pull of the sea, must choose between the safety of her marriage and the dangerous desire of a past lover.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="7">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_7" title="Toggle synopsis">▸</button> <a href="https://almeida.co.uk/whats-on/romans/" target="_blank" rel="noopener">ROMANS: A NOVEL</a></td>
+      <td data-label="Genre">EXPERIMETAL DRAMA</td>
+      <td data-label="Theatre">ALMEIDA THEATRE</td>
+      <td data-label="Writer(s)">ALICE BIRCH</td>
+      <td data-label="Director(s)">SAM PRITCHARD</td>
+      <td data-label="Starts">2025-09-09</td>
+      <td data-label="Ends">2025-10-11</td>
+      <td data-label="Tag"><span class="pill">NEW PLAY</span></td>
+    </tr>
+    <tr id="syn_7" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">Alice Birch dissects masculinity across two centuries — from boyhood to cult leader — in a cryptic, shape‑shifting epic of male narratives and power.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="8">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_8" title="Toggle synopsis">▸</button> <a href="https://parktheatre.co.uk/events/the-woman/" target="_blank" rel="noopener">(the) WOMAN</a></td>
+      <td data-label="Genre">DRAMA </td>
+      <td data-label="Theatre">PARK THEATRE</td>
+      <td data-label="Writer(s)">JANE UPTON</td>
+      <td data-label="Director(s)">ANGHARAD JONES</td>
+      <td data-label="Starts">2025-09-24</td>
+      <td data-label="Ends">2025-10-25</td>
+      <td data-label="Tag"><span class="pill">NEW PLAY</span></td>
+    </tr>
+    <tr id="syn_8" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">A raw, darkly funny portrait of a writer‑mother trying to reclaim her story while everyone around her insists on who she should be.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="9">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_9" title="Toggle synopsis">▸</button> <a href="https://parktheatre.co.uk/events/the-meat-kings/?gad_source=1&amp;gad_campaignid=20732042635&amp;gclid=Cj0KCQjwn8XFBhCxARIsAMyH8Bu0X9CWYNyz-jTvPJO_PScudh7U1BlBMpeyxz5-JqTehctjO3SlWFwaAiXpEALw_wcB" target="_blank" rel="noopener">CLARKSON</a></td>
+      <td data-label="Genre">DRAMA / PSYCHOLOGICAL</td>
+      <td data-label="Theatre">TRAFALGAR THEATRE</td>
+      <td data-label="Writer(s)">SAMUEL D. HUNTER</td>
+      <td data-label="Director(s)">JACK SERIO</td>
+      <td data-label="Starts">2025-09-17</td>
+      <td data-label="Ends">2025-11-23</td>
+      <td data-label="Tag"><span class="pill">NEW PLAY</span></td>
+    </tr>
+    <tr id="syn_9" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">Two young workers find unlikely connection on a Costco night shift in small‑town America, a tender modern frontier story of loneliness and hope.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="10">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_10" title="Toggle synopsis">▸</button> <a href="https://parktheatre.co.uk/events/the-meat-kings/?gad_source=1&amp;gad_campaignid=20732042635&amp;gclid=Cj0KCQjwn8XFBhCxARIsAMyH8Bu0X9CWYNyz-jTvPJO_PScudh7U1BlBMpeyxz5-JqTehctjO3SlWFwaAiXpEALw_wcB" target="_blank" rel="noopener">THE MEAT KINGS! (INC.) OF BROOKLYN HEIGHTS</a></td>
+      <td data-label="Genre">DRAMEDY</td>
+      <td data-label="Theatre">PARK THEATRE</td>
+      <td data-label="Writer(s)">HANNAH DORAN</td>
+      <td data-label="Director(s)">GEORGE TURVEY</td>
+      <td data-label="Starts">2025-10-30</td>
+      <td data-label="Ends">2025-11-29</td>
+      <td data-label="Tag"><span class="pill">NEW PLAY</span></td>
+    </tr>
+    <tr id="syn_10" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">In an iconic New York butcher’s shop, a summer hire meets a no‑nonsense boss as workplace loyalties, survival and ambition come to a head.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="11">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_11" title="Toggle synopsis">▸</button> <a href="https://royalcourttheatre.com/whats-on/the-unbelievers/?gad_source=1&amp;gad_campaignid=17286089473&amp;gclid=Cj0KCQjwn8XFBhCxARIsAMyH8BvLkCB-KzJ0YQsPWP6FIDfc6_BXCCNqsZQtmapE9esW4dOs87b8SZIaAhRyEALw_wcB" target="_blank" rel="noopener">THE UNBELIEVERS</a></td>
+      <td data-label="Genre">PSYCHOLOGICAL DRAMA</td>
+      <td data-label="Theatre">ROYAL COURT THEATRE</td>
+      <td data-label="Writer(s)">NICK PAYNE</td>
+      <td data-label="Director(s)">MARIANNE ELLIOTT</td>
+      <td data-label="Starts">2025-10-10</td>
+      <td data-label="Ends">2025-11-29</td>
+      <td data-label="Tag"><span class="pill">NEW PLAY</span></td>
+    </tr>
+    <tr id="syn_11" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">A teenager disappears and time splinters; a mother refuses to stop believing as she searches for the pieces that might make her world whole again.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="12">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_12" title="Toggle synopsis">▸</button> <a href="https://www.bushtheatre.co.uk/event/after-sunday/" target="_blank" rel="noopener">AFTER SUNDAY</a></td>
+      <td data-label="Genre">DRAMA / PSYCHOLOGICAL</td>
+      <td data-label="Theatre">BUSH THEATRE</td>
+      <td data-label="Writer(s)">SOPHIA GREEN</td>
+      <td data-label="Director(s)">COREY GRIFFIN</td>
+      <td data-label="Starts">2025-11-10</td>
+      <td data-label="Ends">2025-12-20</td>
+      <td data-label="Tag"><span class="pill">NEW PLAY</span></td>
+    </tr>
+    <tr id="syn_12" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">Inside a medium‑secure hospital, a live‑cooking group becomes a pressure cooker as four people fight for dignity, connection and a way forward.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="13">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_13" title="Toggle synopsis">▸</button> <a href="https://royalcourttheatre.com/whats-on/porn-play/" target="_blank" rel="noopener">PORN PLAY</a></td>
+      <td data-label="Genre">PSYCHOLOGICAL DRAMA</td>
+      <td data-label="Theatre">ROYAL COURT THEATRE</td>
+      <td data-label="Writer(s)">SOPHIA CHETIN-LEUNER</td>
+      <td data-label="Director(s)">JOSIE ROURKE</td>
+      <td data-label="Starts">2025-11-06</td>
+      <td data-label="Ends">2025-12-13</td>
+      <td data-label="Tag"><span class="pill">NEW PLAY</span></td>
+    </tr>
+    <tr id="syn_13" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">A brilliant young academic is addicted to violent pornography; as lectures and relationships unravel, she’s forced to confront desire, shame and control.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="14">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_14" title="Toggle synopsis">▸</button> <a href="https://www.nationaltheatre.org.uk/productions/end/" target="_blank" rel="noopener">END</a></td>
+      <td data-label="Genre">RELATIONSHIP DRAMA</td>
+      <td data-label="Theatre">NATIONAL THEATRE</td>
+      <td data-label="Writer(s)">DAVID ELDRIDGE</td>
+      <td data-label="Director(s)">RACHEL O&#x27;RIORDAN</td>
+      <td data-label="Starts">2025-11-13</td>
+      <td data-label="Ends">2025-12-20</td>
+      <td data-label="Tag"><span class="pill">NEW PLAY (of a Trilogy)</span></td>
+    </tr>
+    <tr id="syn_14" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">Alfie and Julie’s life together — music, laughter, heartache — reaches one June morning where they must write their ending.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="15">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_15" title="Toggle synopsis">▸</button> <a href="https://www.shakespearesglobe.com/whats-on/troilus-and-cressida/" target="_blank" rel="noopener">TROILUS AND CRESSIDA</a></td>
+      <td data-label="Genre">TRAGICOMEDY</td>
+      <td data-label="Theatre">GLOBE THEATRE</td>
+      <td data-label="Writer(s)">WILLIAM SHAKESPEARE</td>
+      <td data-label="Director(s)">OWEN HORSLEY</td>
+      <td data-label="Starts">2025-09-26</td>
+      <td data-label="Ends">26/19/25</td>
+      <td data-label="Tag"><span class="pill">MODERN REVIVAL</span></td>
+    </tr>
+    <tr id="syn_15" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">Shakespeare’s Trojan War satire collides with a fraught love story as Thebes—sorry—Troy and Greece wage battle and lovers are tested by betrayal.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="16">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_16" title="Toggle synopsis">▸</button> <a href="https://kingsheadtheatre.com/whats-on/invasive-species-q1qt" target="_blank" rel="noopener">INVASIVE SPECIES</a></td>
+      <td data-label="Genre">DARK COMEDY</td>
+      <td data-label="Theatre">KING&#x27;S HEAD THEATRE</td>
+      <td data-label="Writer(s)">MAIA NOVI</td>
+      <td data-label="Director(s)">MICHAEL BRESLIN</td>
+      <td data-label="Starts">2025-09-03</td>
+      <td data-label="Ends">2025-10-03</td>
+      <td data-label="Tag"><span class="pill">UK PREMIERE OF 2023 NY PLAY</span></td>
+    </tr>
+    <tr id="syn_16" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">Maia, a fierce immigrant actor, will even act her way out of a youth psych ward to chase the American dream — a dark, breathless true‑story comedy.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="17">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_17" title="Toggle synopsis">▸</button> <a href="https://riversidestudios.co.uk/see-and-do/da-vincis-laundry-194901/" target="_blank" rel="noopener">DA VINCI&#x27;S LAUNDRY</a></td>
+      <td data-label="Genre">CRIME COMEDY</td>
+      <td data-label="Theatre">RIVERSIDE STUDIOS</td>
+      <td data-label="Writer(s)">KEELAN KEMBER</td>
+      <td data-label="Director(s)">MERLE KEMBER</td>
+      <td data-label="Starts">2025-10-06</td>
+      <td data-label="Ends">2025-10-25</td>
+      <td data-label="Tag"><span class="pill">NEW PLAY</span></td>
+    </tr>
+    <tr id="syn_17" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">Two art salespeople confront a possibly fake Da Vinci and the champagne‑soaked, morally compromised world of high‑end art and money laundering.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="18">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_18" title="Toggle synopsis">▸</button> <a href="https://www.rsc.org.uk/born-with-teeth" target="_blank" rel="noopener">BORN WITH TEETH</a></td>
+      <td data-label="Genre">BLACK COMEDY</td>
+      <td data-label="Theatre">WYNDHAM&#x27;S THEATRE</td>
+      <td data-label="Writer(s)">LIZ DUFFY</td>
+      <td data-label="Director(s)">DANIEL EVANS</td>
+      <td data-label="Starts">2025-08-13</td>
+      <td data-label="Ends">2025-11-01</td>
+      <td data-label="Tag"><span class="pill">NEW PLAY</span></td>
+    </tr>
+    <tr id="syn_18" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">In a back‑room pub, Marlowe and the up‑and‑coming Shakespeare clash, flirt and collaborate in a dangerous Elizabethan cat‑and‑mouse two‑hander.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="19">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_19" title="Toggle synopsis">▸</button> <a href="https://sohotheatre.com/events/little-brother/" target="_blank" rel="noopener">LITTLE BROTHER</a></td>
+      <td data-label="Genre">DARK COMEDY</td>
+      <td data-label="Theatre">SOHO THEATRE</td>
+      <td data-label="Writer(s)">EOIN MCANDREW</td>
+      <td data-label="Director(s)">EMMA JORDAN</td>
+      <td data-label="Starts">2025-10-16</td>
+      <td data-label="Ends">2025-11-22</td>
+      <td data-label="Tag"><span class="pill">NEW PLAY</span></td>
+    </tr>
+    <tr id="syn_19" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">3am in Belfast: Brigid gets a call. Helping her brother Niall back from the brink, she discovers love can’t fix a system that keeps failing him.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="20">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_20" title="Toggle synopsis">▸</button> <a href="https://lyric.co.uk/shows/dracula/" target="_blank" rel="noopener">DRACULA</a></td>
+      <td data-label="Genre">THRILLER</td>
+      <td data-label="Theatre">LYRIC THEATRE</td>
+      <td data-label="Writer(s)">MORGAN LLOYD MALCOLM (ADAPTED BY)</td>
+      <td data-label="Director(s)">EMMA BAGGOTT</td>
+      <td data-label="Starts">2025-09-11</td>
+      <td data-label="Ends">2025-11-11</td>
+      <td data-label="Tag"><span class="pill">NEW ADAPTATION</span></td>
+    </tr>
+    <tr id="syn_20" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">From Mina Harker’s perspective, the survivors piece together Dracula’s journey from Transylvania to London — a chilling retelling about memory and power.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="21">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_21" title="Toggle synopsis">▸</button> THE SPY WHO CAME IN FROM THE COLD</td>
+      <td data-label="Genre">THRILLER</td>
+      <td data-label="Theatre">SOHO PLACE</td>
+      <td data-label="Writer(s)">DAVID ELDRIDGE (ADAPTED BY)</td>
+      <td data-label="Director(s)">JEREMY HERRIN</td>
+      <td data-label="Starts">2025-11-17</td>
+      <td data-label="Ends">2026-02-21</td>
+      <td data-label="Tag"><span class="pill">NEW ADAPTATION</span></td>
+    </tr>
+    <tr id="syn_21" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">Weary agent Alec Leamas accepts one last mission for George Smiley — a morally murky game that tests loyalty, love and the true cost of espionage.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="22">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_22" title="Toggle synopsis">▸</button> OHIO</td>
+      <td data-label="Genre">MUSICAL </td>
+      <td data-label="Theatre">YOUNG VIC</td>
+      <td data-label="Writer(s)">ABIGAIL &amp; SHAUN BENGSON</td>
+      <td data-label="Director(s)">CAITLIN SULLIVAN</td>
+      <td data-label="Starts">2025-09-30</td>
+      <td data-label="Ends">2025-10-24</td>
+      <td data-label="Tag"><span class="pill">NEW MUSICAL</span></td>
+    </tr>
+    <tr id="syn_22" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">The Bengsons’ rousing indie‑folk memoir of losing faith and finding hope — choosing joy in the face of grief and degenerative hearing loss.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="23">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_23" title="Toggle synopsis">▸</button> <a href="https://sohoplace.org/shows/the-spy-who-came-in-from-the-cold/" target="_blank" rel="noopener">GET DOWN TONIGHT: THE KC AND THE SUNSHINE BAND MUSICAL</a></td>
+      <td data-label="Genre">MUSICAL</td>
+      <td data-label="Theatre">CHARING CROSS THEATRE</td>
+      <td data-label="Writer(s)">J. F. LAWTON</td>
+      <td data-label="Director(s)">CASEY NICHOLAW</td>
+      <td data-label="Starts">2025-09-19</td>
+      <td data-label="Ends">2025-11-15</td>
+      <td data-label="Tag"><span class="pill">NEW MUSICAL</span></td>
+    </tr>
+    <tr id="syn_23" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">A feel‑good new musical tracing KC’s early years in 1970s Miami, packed with over twenty disco classics from “That’s The Way (I Like It)” to “Give It Up”.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="24">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_24" title="Toggle synopsis">▸</button> <a href="https://theotherpalace.co.uk/50-first-dates-the-musical/" target="_blank" rel="noopener">50 FIRST DATES THE MUSICAL</a></td>
+      <td data-label="Genre">MUSICAL</td>
+      <td data-label="Theatre">THE OTHER PALACE</td>
+      <td data-label="Writer(s)">DAVID ROSSMER &amp; STEVE ROSEN</td>
+      <td data-label="Director(s)">LISA STEVENS</td>
+      <td data-label="Starts">2025-09-14</td>
+      <td data-label="Ends">2025-11-16</td>
+      <td data-label="Tag"><span class="pill">NEW MUSICAL</span></td>
+    </tr>
+    <tr id="syn_24" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">He falls for her every day — she forgets him every night. The rom‑com becomes a sunny stage romance about memory, love and second chances, again and again.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="25">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_25" title="Toggle synopsis">▸</button> <a href="https://lwtheatres.co.uk/whats-on/to-sir-with-love/" target="_blank" rel="noopener">TO SIR, WITH LOVE – A NEW MUSICAL</a></td>
+      <td data-label="Genre">MUSICAL</td>
+      <td data-label="Theatre">GILLIAN LYNNE THEATRE</td>
+      <td data-label="Writer(s)">KRIS LYTHGOE (BOOK); JOHN FARRAR &amp; KARA DIOGUARDI (MUSIC &amp; LYRICS)</td>
+      <td data-label="Director(s)">SHELDON EPPS</td>
+      <td data-label="Starts">2025-11-23</td>
+      <td data-label="Ends">2025-11-24</td>
+      <td data-label="Tag"><span class="pill">NEW MUSICAL</span></td>
+    </tr>
+    <tr id="syn_25" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">Based on E.R. Braithwaite’s memoir: a principled teacher transforms a tough East End classroom with respect, empathy and hard‑won hope.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="26">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_26" title="Toggle synopsis">▸</button> <a href="https://www.londontheatredirect.com/musical/coven-tickets?_gl=1*1iw9re8*_up*MQ..*_gs*MQ..&amp;gclid=Cj0KCQjw782_BhDjARIsABTv_JCXmcYF6KQx-kwLUt6f0a9a5WPZMCFBLEL250wXKmZQrFPfoz27qfEaAm9vEALw_wcB&amp;gclsrc=aw.ds" target="_blank" rel="noopener">COVEN</a></td>
+      <td data-label="Genre">MUSICAL</td>
+      <td data-label="Theatre">KILN THEATRE</td>
+      <td data-label="Writer(s)">REBECCA BREWER</td>
+      <td data-label="Director(s)">MIRANDA CROMWELL</td>
+      <td data-label="Starts">2025-10-31</td>
+      <td data-label="Ends">2025-12-13</td>
+      <td data-label="Tag"><span class="pill">NEW MUSICAL</span></td>
+    </tr>
+    <tr id="syn_26" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">Pendle, 1612: nine‑year‑old Jennet accuses her family of witchcraft. Twenty‑one years later she’s imprisoned and forced to confront the legacy she began.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="27">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_27" title="Toggle synopsis">▸</button> <a href="https://www.theambassadorstheatre.co.uk/shows/paranormal-activity" target="_blank" rel="noopener">PARANORMAL ACTIVITY</a></td>
+      <td data-label="Genre">HORROR</td>
+      <td data-label="Theatre">AMBASSADORS THEATRE</td>
+      <td data-label="Writer(s)">LEVI HOLLOWAY</td>
+      <td data-label="Director(s)">FELIX BARRETT</td>
+      <td data-label="Starts">2025-12-05</td>
+      <td data-label="Ends">2025-02-28</td>
+      <td data-label="Tag"><span class="pill">NEW ADAPTATION</span></td>
+    </tr>
+    <tr id="syn_27" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">James and Lou move from Chicago to London to escape their past — only to learn places aren’t haunted, people are — in a new live stage story.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="28">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_28" title="Toggle synopsis">▸</button> <a href="https://www.bushtheatre.co.uk/event/horse-of-jenin/" target="_blank" rel="noopener">HORSE OF JENIN</a></td>
+      <td data-label="Genre">AUTOBIOGRAPHICAL</td>
+      <td data-label="Theatre">BUSH THEATRE</td>
+      <td data-label="Writer(s)">ALAA SHEHADA</td>
+      <td data-label="Director(s)">KATRIEN VAN BEURDEN &amp; THOMAS VAN OUWERKERK</td>
+      <td data-label="Starts">2025-11-20</td>
+      <td data-label="Ends">2025-12-20</td>
+      <td data-label="Tag"><span class="pill">NEW EXPERIMENTAL PERFORMANCE</span></td>
+    </tr>
+    <tr id="syn_28" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">Alaa Shehada’s funny, haunting coming‑of‑age tale in occupied Jenin, anchored by a giant scrap‑metal horse that once stood as a symbol of hope.</div>
+      </td>
+    </tr>
+    
+    <tr class="row" data-idx="29">
+      <td data-label="Title"><button class="exp" aria-expanded="false" aria-controls="syn_29" title="Toggle synopsis">▸</button> <a href="https://www.punchdrunk.com/work/lander-23/" target="_blank" rel="noopener">LANDER 23</a></td>
+      <td data-label="Genre">IMMERSIVE/LIVE-ACTION VIDEO GAME</td>
+      <td data-label="Theatre">ONE CARTRIDGE PLACE. WOOLWICH</td>
+      <td data-label="Writer(s)">PUNCHDRUNK</td>
+      <td data-label="Director(s)">FELIX BARRETT</td>
+      <td data-label="Starts">2025-09-17</td>
+      <td data-label="Ends">2026-02-01</td>
+      <td data-label="Tag"><span class="pill">NEW EXPERIMENTAL PERFORMANCE</span></td>
+    </tr>
+    <tr id="syn_29" class="syn collapsed">
+      <td colspan="8">
+        <div class="syn-head">Synopsis</div>
+        <div class="syn-body">Punchdrunk’s live multiplayer immersive experience: step into a sci‑fi stealth mission as players, not spectators, at One Cartridge Place in Woolwich.</div>
+      </td>
+    </tr>
+    
+      </tbody>
+    </table>
+  </main>
+
+<script>
+(function() {
+  const q = document.getElementById('q');
+  const genre = document.getElementById('genre');
+  const note = document.getElementById('note');
+  const tbl = document.getElementById('tbl');
+  const tbody = tbl.tBodies[0];
+  const rows = Array.from(tbody.querySelectorAll('tr.row'));
+  const countEl = document.getElementById('count');
+
+  // Populate filters
+  const genres = new Set();
+  const notes = new Set();
+  rows.forEach(r => {
+    const g = r.children[1].textContent.trim();
+    const n = r.children[7].textContent.trim();
+    if (g) genres.add(g);
+    if (n) notes.add(n);
+  });
+  [...genres].sort().forEach(g => genre.insertAdjacentHTML('beforeend', `<option>${g}</option>`));
+  [...notes].sort().forEach(n => note.insertAdjacentHTML('beforeend', `<option>${n}</option>`));
+
+  function matches(row) {
+    const txt = (row.textContent || '').toLowerCase();
+    const query = q.value.trim().toLowerCase();
+    const g = genre.value;
+    const n = note.value;
+    const genreOk = !g || row.children[1].textContent.trim() === g;
+    const noteOk = !n || row.children[7].textContent.trim() === n;
+    const qOk = !query || txt.includes(query);
+    return genreOk && noteOk && qOk;
+  }
+
+  function applyFilter() {
+    let visible = 0;
+    rows.forEach(r => {
+      if (matches(r)) { r.style.display = ''; visible++; }
+      else r.style.display = 'none';
+      const syn = document.getElementById('syn_' + r.dataset.idx);
+      if (syn) syn.style.display = r.style.display === '' ? syn.style.display : 'none';
+    });
+    countEl.textContent = `${visible} of ${rows.length} productions`;
+  }
+
+  q.addEventListener('input', applyFilter);
+  genre.addEventListener('change', applyFilter);
+  note.addEventListener('change', applyFilter);
+  applyFilter();
+
+  // Sorting
+  let sortCol = null, asc = true;
+  tbl.tHead.addEventListener('click', (e) => {
+    const th = e.target.closest('th'); if (!th) return;
+    const col = +th.dataset.col;
+    asc = sortCol === col ? !asc : true;
+    sortCol = col;
+    const pairs = rows.map(r => [r, document.getElementById('syn_' + r.dataset.idx)]);
+    pairs.sort((A,B) => {
+      const ax = A[0].children[col].textContent.trim().toLowerCase();
+      const bx = B[0].children[col].textContent.trim().toLowerCase();
+      if (col === 5 || col === 6) {
+        const ad = ax ? Date.parse(ax) : 0, bd = bx ? Date.parse(bx) : 0;
+        return asc ? ad - bd : bd - ad;
+      }
+      return asc ? ax.localeCompare(bx) : bx.localeCompare(ax);
+    });
+    pairs.forEach(([r,s]) => { tbody.appendChild(r); tbody.appendChild(s); });
+  });
+
+  // Expand/collapse synopsis
+  tbody.addEventListener('click', (e) => {
+    const btn = e.target.closest('.exp');
+    if (!btn) return;
+    const tr = btn.closest('tr.row');
+    const syn = document.getElementById('syn_' + tr.dataset.idx);
+    const isOpen = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!isOpen));
+    btn.textContent = isOpen ? '▸' : '▾';
+    syn.classList.toggle('collapsed', isOpen);
+  });
+})();
+</script>
+</body>
+</html>
